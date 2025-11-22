@@ -1,0 +1,24 @@
+{
+  "name": "seating-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Professional full-stack seating assignment with React frontend and Express backend",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "preinstall": "echo '📦 Installing dependencies for frontend + backend...'",
+    "postinstall": "echo '\n✅ Installation complete!\n\n🚀 QUICK START:\n   pnpm dev - Start both frontend & backend\n\n📍 URLS:\n   Frontend: http://localhost:5173\n   Backend:  http://localhost:3001\n\n🎯 FEATURES:\n   Frontend - Interactive seating map with React + TypeScript\n   Backend  - Express API with LRU cache & rate limiting\n\n📊 PERFORMANCE TEST:\n   cd frontend && pnpm generate:large-venue\n   Then visit: http://localhost:5173?large\n\n📚 API ENDPOINTS:\n   GET    /users/:id          - Get user (cached)\n   POST   /users              - Create user\n   GET    /users/cache-status - Cache statistics\n   DELETE /users/cache        - Clear cache\n   GET    /health             - Health check\n'",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,green\" \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
+    "dev:frontend": "cd frontend && pnpm dev",
+    "dev:backend": "cd backend && pnpm dev",
+    "build": "pnpm run build:frontend && pnpm run build:backend",
+    "build:frontend": "cd frontend && pnpm build",
+    "build:backend": "cd backend && pnpm build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
